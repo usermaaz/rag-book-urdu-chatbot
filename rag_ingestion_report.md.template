@@ -1,0 +1,10 @@
+# RAG Ingestion Report
+
+- **Date**: {{DATE}}
+- **Base URL**: {{BASE_URL}}
+- **Total pages crawled**: {{PAGES_CRAWLED}}
+- **Total chunks generated**: {{CHUNKS_GENERATED}}
+- **Embedding model**: {{EMBEDDING_MODEL}}
+- **Vector size**: {{VECTOR_SIZE}}
+- **Qdrant collection name**: {{QDRANT_COLLECTION}}
+- **Errors**: {{ERRORS}}

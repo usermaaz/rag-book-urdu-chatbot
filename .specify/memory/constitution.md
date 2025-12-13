@@ -1,55 +1,63 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+---
+Sync Impact Report
+---
+- Version change: none → v1.0.0
+- Added sections:
+  - Core Principles and Standards
+  - Governance
+- Templates requiring updates:
+  - ✅ .specify/templates/plan-template.md
+  - ✅ .specify/templates/spec-template.md
+  - ✅ .specify/templates/tasks-template.md
+- Follow-up TODOs: None
+-->
+# AI-Native Book + RAG Chatbot (GIAIC Hackathon) Constitution
 
-## Core Principles
+## Core Principles and Standards
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Spec-Kit Plus Workflows
+- All development MUST strictly follow Spec-Kit Plus workflows (spec → plan → tasks).
+- All content MUST be generated inside the Spec-Kit Plus architecture.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Content and Code Correctness
+- All technical explanations MUST be clear, accurate, and beginner-friendly.
+- All code for Docusaurus, FastAPI, Qdrant, Neon, ChatKit, and OpenAI Agents MUST be correct and maintainable.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. AI-Native Development
+- Development practices MUST be AI-native, utilizing Claude Code, reusable subagents, and skills.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Project Modularity and Reproducibility
+- The entire project MUST be modular, reproducible, and easy to build on a normal laptop.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Publication and Deployment
+- The book MUST be created using Spec-Kit Plus and published to GitHub Pages via Docusaurus.
+- The book MUST build successfully locally.
+- Deployment to GitHub Pages MUST work without errors.
 
-### [PRINCIPLE_6_NAME]
+### VI. RAG Chatbot Architecture
+- The integrated RAG chatbot MUST use OpenAI Agents / ChatKit SDKs, a FastAPI backend, Qdrant Cloud (free tier), and Neon Serverless Postgres.
+- The chatbot MUST accurately answer questions on the full book and on selected text only.
+- Signup/Signin MUST be implemented using Better-Auth with user background questions and Neon for storage.
 
+### VII. Content Personalization and Translation
+- Content MUST be structured to allow for per-chapter personalization and Urdu translation.
+- The personalization and translation buttons MUST function correctly.
 
-[PRINCIPLE__DESCRIPTION]
+### VIII. Infrastructure and Cost Constraints
+- The project MUST run entirely on free-tier infrastructure and API keys.
+- No paid infrastructure is allowed.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### IX. Success Criteria
+- The RAG chatbot must be fully functional and accurate.
+- Selected-text query mode must work reliably.
+- Signup/Signin with Better-Auth + Neon must work.
+- Subagents and Agent Skills must be implemented for additional intelligence and automation.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- This Constitution is the authoritative source of truth for project principles and standards. It supersedes all other practices and verbal agreements.
+- All pull requests, reviews, and architectural decisions must verify compliance with this constitution. Any deviation requires a formal amendment.
+- Amendments require documentation, team consensus, and an explicit migration plan for existing work.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-12-07 | **Last Amended**: 2025-12-07

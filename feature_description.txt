@@ -1,0 +1,43 @@
+RAG Pipeline: Website Deployment, Embedding Generation & Vector Storage (Gemini CLI Version)
+Objective: Build a complete data ingestion pipeline for the RAG chatbot system powering the ROS2 Nervous System book.
+The pipeline must deploy the book, crawl all pages, generate embeddings using Gemini embeddings, and store vectors in Qdrant Cloud.
+Target System:
+- Gemini 1.5 / embed-text embeddings (via gemini-cli)
+- Qdrant Cloud Free Tier
+- Deployed Docusaurus book on GitHub Pages
+- Python ingestion modules
+Scope of Spec-1:
+- Deploy Docusaurus book to GitHub Pages URL
+- Crawl all book pages (docs + sections) using Python scraper
+- Clean and normalize all extracted text
+- Chunk text into 300–800 token segments
+- Generate embeddings using Gemini embedding models via CLI or API
+- Store vectors + metadata in Qdrant Cloud collection: metadata = { url, text_chunk, chunk_id, title, section }
+Success Criteria:
+- 100% book pages successfully crawled
+- No missing or malformed chunks
+- Embeddings generated for all chunks with 0 failures
+- Qdrant collection created with correct vector size
+- Perform 3 successful similarity searches to validate vector storage
+- Produce rag_ingestion_report.md summarizing:
+  - Total pages crawled
+  - Total chunks generated
+  - Embedding model + vector size
+  - Qdrant collection name
+  - Errors + retry counts
+Constraints:
+- Must run automatically via Spec-Kit Plus (no manual browser copying)
+- Only public GitHub Pages URL allowed for crawling
+- Code must be deterministic & reproducible for other students
+- No UI or chatbot logic in this spec
+- No retrieval pipeline (belongs to Spec-2)
+- No agent backend (belongs to Spec-3)
+- No frontend integration (belongs to Spec-4)
+Deliverables:
+- /ingest/crawler.py → website crawler using requests + BeautifulSoup
+- /ingest/chunker.py → token-based text chunking
+- /ingest/embedder.py → Gemini embedding script using gemini-cli (gemini embeddings embed-text)
+- /ingest/qdrant_uploader.py → upload embeddings + metadata to Qdrant Cloud
+- rag_ingestion_report.md
+- .env.example for required keys
+Timeline: Complete before starting Spec-2 (Retrieval + Pipeline Testing).
