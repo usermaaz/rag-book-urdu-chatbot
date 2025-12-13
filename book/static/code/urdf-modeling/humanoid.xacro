@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<robot name="simple_humanoid" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:property name="torso_width" value="0.3"/>
+  <xacro:property name="torso_depth" value="0.2"/>
+  <xacro:property name="torso_height" value="0.5"/>
+  <xacro:property name="head_radius" value="0.1"/>
+
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="0.1 0.1 0.02"/>
+      </geometry>
+      <material name="grey">
+        <color rgba="0.5 0.5 0.5 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <link name="torso">
+    <visual>
+      <geometry>
+        <box size="${torso_width} ${torso_depth} ${torso_height}"/>
+      </geometry>
+      <material name="blue">
+        <color rgba="0 0 0.8 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <joint name="base_to_torso" type="fixed">
+    <parent link="base_link"/>
+    <child link="torso"/>
+    <origin xyz="0 0 ${torso_height/2 + 0.01}"/>
+  </joint>
+
+  <xacro:macro name="head_macro" params="prefix parent">
+    <link name="${prefix}_head">
+      <visual>
+        <geometry>
+          <sphere radius="${head_radius}"/>
+        </geometry>
+        <material name="white">
+          <color rgba="1 1 1 1"/>
+        </material>
+      </visual>
+    </link>
+
+    <joint name="${parent}_to_${prefix}_head" type="revolute">
+      <parent link="${parent}"/>
+      <child link="${prefix}_head"/>
+      <origin xyz="0 0 ${torso_height/2 + head_radius}"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="-1.57" upper="1.57" effort="10" velocity="1"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:head_macro prefix="main" parent="torso"/>
+
+</robot>
