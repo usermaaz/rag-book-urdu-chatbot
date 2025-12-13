@@ -1,0 +1,67 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\System Angel\OneDrive\Desktop\hackathon1\ingest\ingest_run.py", line 84, in <module>
+    run_ingestion(args.base_url)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\System Angel\OneDrive\Desktop\hackathon1\ingest\ingest_run.py", line 69, in run_ingestion
+    upload_to_qdrant(embeddings, collection_name)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\System Angel\OneDrive\Desktop\hackathon1\ingest\qdrant_uploader.py", line 22, in wrapped
+    raise last
+  File "C:\Users\System Angel\OneDrive\Desktop\hackathon1\ingest\qdrant_uploader.py", line 18, in wrapped
+    return f(*args, **kwargs)
+  File "C:\Users\System Angel\OneDrive\Desktop\hackathon1\ingest\qdrant_uploader.py", line 47, in upload_to_qdrant
+    if not qdrant_client.collection_exists(collection_name=collection_name):
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\System Angel\AppData\Local\Programs\Python\Python313\Lib\site-packages\qdrant_client\qdrant_client.py", line 1554, in collection_exists
+    return self._client.collection_exists(collection_name=collection_name, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\System Angel\AppData\Local\Programs\Python\Python313\Lib\site-packages\qdrant_client\qdrant_remote.py", line 1826, in collection_exists
+    result: Optional[models.CollectionExistence] = self.http.collections_api.collection_exists(
+                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        collection_name=collection_name
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ).result
+    ^
+  File "C:\Users\System Angel\AppData\Local\Programs\Python\Python313\Lib\site-packages\qdrant_client\http\api\collections_api.py", line 281, in collection_exists
+    return self._build_for_collection_exists(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        collection_name=collection_name,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\System Angel\AppData\Local\Programs\Python\Python313\Lib\site-packages\qdrant_client\http\api\collections_api.py", line 67, in _build_for_collection_exists
+    return self.api_client.request(
+           ~~~~~~~~~~~~~~~~~~~~~~~^
+        type_=m.InlineResponse2006,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        path_params=path_params,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\System Angel\AppData\Local\Programs\Python\Python313\Lib\site-packages\qdrant_client\http\api_client.py", line 95, in request
+    return self.send(request, type_)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\System Angel\AppData\Local\Programs\Python\Python313\Lib\site-packages\qdrant_client\http\api_client.py", line 130, in send
+    raise UnexpectedResponse.for_response(response)
+qdrant_client.http.exceptions.UnexpectedResponse: Unexpected Response: 403 (Forbidden)
+Raw response content:
+b'{"error":"forbidden"}'
+Crawling the book...
+Crawled 0 pages.
+Chunking the content...
+Generated 0 chunks.
+Generating embeddings...
+Generated 0 embeddings.
+Uploading to Qdrant...
+Qdrant collection check/create error: Unexpected Response: 403 (Forbidden)
+Raw response content:
+b'{"error":"forbidden"}'
+Qdrant collection check/create error: Unexpected Response: 403 (Forbidden)
+Raw response content:
+b'{"error":"forbidden"}'
+Qdrant collection check/create error: Unexpected Response: 403 (Forbidden)
+Raw response content:
+b'{"error":"forbidden"}'
