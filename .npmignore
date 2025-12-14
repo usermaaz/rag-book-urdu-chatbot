@@ -1,0 +1,10 @@
+# Exclude source files and development dependencies
+src/
+/docs
+.gitignore
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/
