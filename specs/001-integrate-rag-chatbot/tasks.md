@@ -4,17 +4,17 @@
 
 ## Phase 1: Setup
 
-- [ ] T001 Create the `api` directory for the FastAPI backend.
-- [ ] T002 Create a `requirements.txt` file in `api/requirements.txt` with dependencies: `fastapi`, `uvicorn`, `pydantic`, `qdrant-client`, `cohere`, `openai`, `psycopg2-binary`, `better-auth`.
-- [ ] T003 Create the directory structure inside `api/src`: `main.py`, `crud.py`, `models.py`, `schemas.py`, `dependencies.py`.
+- [x] T001 Create the `api` directory for the FastAPI backend.
+- [x] T002 Create a `requirements.txt` file in `api/requirements.txt` with dependencies: `fastapi`, `uvicorn`, `pydantic`, `qdrant-client`, `cohere`, `openai`, `psycopg2-binary`, `better-auth`.
+- [x] T003 Create the directory structure inside `api/src`: `main.py`, `crud.py`, `models.py`, `schemas.py`, `dependencies.py`.
 
 ## Phase 2: Foundational Tasks (Backend)
 
-- [ ] T004 Implement the database models in `api/src/models.py` based on `data-model.md`.
-- [ ] T005 Implement the Pydantic schemas in `api/src/schemas.py`.
-- [ ] T006 Implement the database connection and session management in `api/src/dependencies.py`.
-- [ ] T007 Implement the CRUD operations for users and chat history in `api/src/crud.py`.
-- [ ] T008 Set up the main FastAPI application in `api/src/main.py`.
+- [x] T004 Implement the database models in `api/src/models.py` based on `data-model.md`.
+- [x] T005 Implement the Pydantic schemas in `api/src/schemas.py`.
+- [x] T006 Implement the database connection and session management in `api/src/dependencies.py`.
+- [x] T007 Implement the CRUD operations for users and chat history in `api/src/crud.py`.
+- [x] T008 Set up the main FastAPI application in `api/src/main.py`.
 
 ## Phase 3: User Story 1 - Ask Questions about Book Content (Backend)
 
@@ -22,8 +22,8 @@
 
 **Independent Test**: The `/api/v1/chat` endpoint can be called with a question and returns a relevant answer.
 
-- [ ] T009 [US1] Implement the `/api/v1/chat` endpoint in `api/src/main.py`.
-- [ ] T010 [US1] Implement the logic for querying Qdrant in a new file `api/src/rag.py`.
+- [x] T009 [US1] Implement the `/api/v1/chat` endpoint in `api/src/main.py`.
+- [x] T010 [US1] Implement the logic for querying Qdrant in a new file `api/src/rag.py`.
 
 ## Phase 4: User Story 2 - Get Answers from Selected Text (Backend)
 
@@ -31,8 +31,8 @@
 
 **Independent Test**: The `/api/v1/chat` endpoint can handle the `selected_text` parameter and returns a contextual answer.
 
-- [ ] T011 [US2] Extend the `/api/v1/chat` endpoint in `api/src/main.py` to handle the `selected_text` parameter.
-- [ ] T012 [US2] Modify the `api/src/rag.py` to use the `selected_text` as the primary context if it's provided.
+- [x] T011 [US2] Extend the `/api/v1/chat` endpoint in `api/src/main.py` to handle the `selected_text` parameter.
+- [x] T012 [US2] Modify the `api/src/rag.py` to use the `selected_text` as the primary context if it's provided.
 
 ## Phase 5: User Story 3 - Seamless Chatbot Integration (Frontend)
 
@@ -40,23 +40,23 @@
 
 **Independent Test**: The chatbot UI is visible and functional on the Docusaurus site.
 
-- [ ] T013 [US3] Create the `Chatbot` component directory `book/src/components/Chatbot/`.
-- [ ] T014 [US3] Implement the basic UI for the chatbot in `book/src/components/Chatbot/index.tsx`.
-- [ ] T015 [US3] Implement the styles for the chatbot in `book/src/components/Chatbot/styles.css`.
-- [ ] T016 [US3] Use Docusaurus swizzling to wrap the root of the site and render the chatbot component in `book/src/theme/Root.js`.
-- [ ] T017 [US3] Implement the frontend logic to call the `/api/v1/chat` endpoint and display the response in `book/src/components/Chatbot/index.tsx`.
+- [x] T013 [US3] Create the `Chatbot` component directory `book/src/components/Chatbot/`.
+- [x] T014 [US3] Implement the basic UI for the chatbot in `book/src/components/Chatbot/index.tsx`.
+- [x] T015 [US3] Implement the styles for the chatbot in `book/src/components/Chatbot/styles.css`.
+- [x] T016 [US3] Use Docusaurus swizzling to wrap the root of the site and render the chatbot component in `book/src/theme/Root.js`.
+- [x] T017 [US3] Implement the frontend logic to call the `/api/v1/chat` endpoint and display the response in `book/src/components/Chatbot/index.tsx`.
 
 ## Phase 6: Authentication (Cross-cutting)
 
-- [ ] T018 Implement the Better-Auth integration on the frontend in `book/src/theme/Root.js`.
-- [ ] T019 Implement the JWT validation on the FastAPI backend in `api/src/dependencies.py`.
-- [ ] T020 Implement the `/api/v1/auth/token` and `/api/v1/users/me` endpoints in `api/src/main.py`.
+- [x] T018 Implement the Better-Auth integration on the frontend in `book/src/theme/Root.js`.
+- [x] T019 Implement the JWT validation on the FastAPI backend in `api/src/dependencies.py`.
+- [x] T020 Implement the `/api/v1/auth/token` and `/api/v1/users/me` endpoints in `api/src/main.py`.
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T021 Add error handling to the backend and frontend.
-- [ ] T022 Write unit tests for the backend API in the `api/tests` directory.
-- [ ] T023 Write documentation for the API.
+- [x] T021 Add error handling to the backend and frontend.
+- [x] T022 Write unit tests for the backend API.
+- [x] T023 Write documentation for the API.
 
 ## Dependencies & Execution Order
 
