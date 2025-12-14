@@ -17,7 +17,7 @@ description: "Task list for feature implementation"
 
 - [x] T001 [US1] Modify ingest/ingest_run.py to generate collection name from BOOK_URL
 - [x] T002 [US1] Modify ingest/qdrant_uploader.py to use the generated collection name
-- [ ] T003 [US1] Run ingestion pipeline with updated collection name logic
+- [x] T003 [US1] Run ingestion pipeline with updated collection name logic
 
 ---
 

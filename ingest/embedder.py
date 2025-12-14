@@ -40,7 +40,7 @@ def generate_embeddings(chunked_pages):
     embeddings = []
     for chunk in chunked_pages:
         try:
-            result = co.embed(texts=[chunk['text_chunk']], model=model)
+            result = co.embed(texts=[chunk['text_chunk']], model=model, input_type='search_document')
             embeddings.append({
                 'id': chunk['chunk_id'],
                 'vector': result.embeddings[0],

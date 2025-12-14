@@ -37,17 +37,28 @@ def upload_to_qdrant(embeddings, collection_name):
         qdrant_url = qdrant_url.replace(":6333", "")
 
     qdrant_client = QdrantClient(
-        url=qdrant_url, 
+        url=qdrant_url,
         api_key=os.getenv("QDRANT_API_KEY"),
         check_compatibility=False
     )
 
-    # Ensure collection exists (idempotent)
+    vector_size = len(embeddings[0]['vector']) if embeddings else 1024
+
     try:
-        if not qdrant_client.collection_exists(collection_name=collection_name):
+        if qdrant_client.collection_exists(collection_name=collection_name):
+            collection_info = qdrant_client.get_collection(collection_name=collection_name)
+            existing_vector_size = collection_info.config.params.vectors.size
+            if existing_vector_size != vector_size:
+                print(f"Vector size mismatch. Deleting collection '{collection_name}' and recreating.")
+                qdrant_client.delete_collection(collection_name=collection_name)
+                qdrant_client.create_collection(
+                    collection_name=collection_name,
+                    vectors_config=models.VectorParams(size=vector_size, distance=models.Distance.COSINE)
+                )
+        else:
             qdrant_client.create_collection(
                 collection_name=collection_name,
-                vectors_config=models.VectorParams(size=len(embeddings[0]['vector']) if embeddings else 1536, distance=models.Distance.COSINE)
+                vectors_config=models.VectorParams(size=vector_size, distance=models.Distance.COSINE)
             )
     except Exception as e:
         print(f"Qdrant collection check/create error: {e}")
