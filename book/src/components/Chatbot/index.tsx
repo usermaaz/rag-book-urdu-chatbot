@@ -1,19 +1,26 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import styles from './styles.module.css';
+import { v4 as uuidv4 } from 'uuid';
 
 const Chatbot = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [messages, setMessages] = useState([]);
     const [input, setInput] = useState('');
+    const [sessionId, setSessionId] = useState('');
+    const [isLoading, setIsLoading] = useState(false);
+
+    useEffect(() => {
+        if (isOpen && !sessionId) {
+            setSessionId(uuidv4());
+        }
+    }, [isOpen, sessionId]);
 
     const toggleChat = () => setIsOpen(!isOpen);
-
-    const [isLoading, setIsLoading] = useState(false);
 
     const handleSend = async () => {
         if (!input.trim() || isLoading) return;
 
-        const userMessage = { sender: 'user', text: input };
+        const userMessage = { sender: 'user', content: input };
         setMessages(prev => [...prev, userMessage]);
         setInput('');
         setIsLoading(true);
@@ -24,7 +31,7 @@ const Chatbot = () => {
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({ content: input, sender: 'user' }),
+                body: JSON.stringify({ content: input, sender: 'user', session_id: sessionId }),
             });
 
             if (!response.ok) {
@@ -32,11 +39,11 @@ const Chatbot = () => {
             }
 
             const data = await response.json();
-            const botMessage = { sender: 'bot', text: data.content };
+            const botMessage = { sender: 'bot', content: data.content };
             setMessages(prev => [...prev, botMessage]);
         } catch (error) {
             console.error("Failed to fetch chat response:", error);
-            const errorMessage = { sender: 'bot', text: 'Sorry, I am having trouble connecting. Please try again later.' };
+            const errorMessage = { sender: 'bot', content: 'Sorry, I am having trouble connecting. Please try again later.' };
             setMessages(prev => [...prev, errorMessage]);
         } finally {
             setIsLoading(false);
@@ -56,7 +63,7 @@ const Chatbot = () => {
             <div className={styles.messageList}>
                 {messages.map((msg, index) => (
                     <div key={index} className={`${styles.message} ${styles[msg.sender]}`}>
-                        {msg.text}
+                        {msg.content}
                     </div>
                 ))}
             </div>

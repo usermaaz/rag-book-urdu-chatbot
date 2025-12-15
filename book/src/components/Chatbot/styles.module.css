@@ -8,6 +8,7 @@
     border: none;
     border-radius: 5px;
     cursor: pointer;
+    z-index: 1000;
 }
 
 .chatWindow {
@@ -22,6 +23,7 @@
     display: flex;
     flex-direction: column;
     box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    z-index: 1000;
 }
 
 .chatHeader {
@@ -37,6 +39,8 @@
     flex-grow: 1;
     padding: 10px;
     overflow-y: auto;
+    display: flex;
+    flex-direction: column;
 }
 
 .message {
@@ -50,7 +54,6 @@
     background-color: #007bff;
     color: white;
     align-self: flex-end;
-    margin-left: auto;
 }
 
 .message.bot {

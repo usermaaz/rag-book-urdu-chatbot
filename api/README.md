@@ -1,10 +1,10 @@
-# RAG Chatbot API
+# RAG Chatbot API (Base Implementation)
 
-This is the FastAPI backend for the Integrated RAG Chatbot.
+This is the FastAPI backend for the Base RAG Chatbot.
 
 ## Running the API
 
-To run the API, follow the instructions in the main `quickstart.md` file in the `specs/001-integrate-rag-chatbot` directory.
+To run the API, follow the instructions in the main `quickstart.md` file in the `specs/003-rag-chatbot-base` directory.
 
 ## API Documentation
 

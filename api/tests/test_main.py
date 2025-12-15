@@ -6,4 +6,4 @@ client = TestClient(app)
 def test_read_main():
     response = client.get("/")
     assert response.status_code == 200
-    assert response.json() == {"message": "Welcome to the Integrated RAG Chatbot API"}
+    assert response.json() == {"message": "Welcome to the RAG Chatbot API (Base Implementation)"}

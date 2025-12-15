@@ -1,8 +1,7 @@
 fastapi
 uvicorn
+SQLAlchemy
 pydantic
 qdrant-client
 cohere
 openai
-psycopg2-binary
-better-auth
