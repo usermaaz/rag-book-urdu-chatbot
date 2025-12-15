@@ -26,7 +26,7 @@ const Chatbot = () => {
         setIsLoading(true);
 
         try {
-            const response = await fetch('/api/v1/chat', {
+            const response = await fetch('http://127.0.0.1:8000/api/v1/chat', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
