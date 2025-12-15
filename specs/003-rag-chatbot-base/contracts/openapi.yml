@@ -3,6 +3,34 @@ info:
   title: RAG Chatbot API (Base Implementation)
   version: 1.0.0
 paths:
+  /:
+    get:
+      summary: Root endpoint for the RAG Chatbot API
+      responses:
+        '200':
+          description: A successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  message:
+                    type: string
+  /health:
+    get:
+      summary: Health check endpoint
+      responses:
+        '200':
+          description: A successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
   /api/v1/chat:
     post:
       summary: Send a message to the chatbot

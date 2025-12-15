@@ -10,7 +10,11 @@ app = FastAPI()
 
 @app.get("/")
 def read_root():
-    return {"message": "Welcome to the RAG Chatbot API (Base Implementation)"}
+    return {"status": "ok", "message": "RAG Chatbot API (Base Implementation)"}
+
+@app.get("/health")
+def health_check():
+    return {"status": "ok"}
 
 @app.post("/api/v1/chat", response_model=schemas.ChatMessage)
 def chat(
