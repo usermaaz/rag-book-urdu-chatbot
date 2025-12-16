@@ -49,7 +49,7 @@ const Chatbot = () => {
             }
         } catch (error) {
             console.error("Failed to fetch chat response:", error);
-            const errorMessage = { sender: 'bot', content: 'Sorry, I am having trouble connecting. Please try again later.' };
+            const errorMessage = { sender: 'bot', content: 'An error occurred while fetching the response.' };
             setMessages(prev => [...prev, errorMessage]);
         } finally {
             setIsLoading(false);
