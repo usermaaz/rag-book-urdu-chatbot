@@ -3,7 +3,7 @@ import datetime
 from typing import Optional
 
 class ChatMessageBase(BaseModel):
-    question: str
+    query: str
     sender: str
     session_id: str
     selected_text: Optional[str] = None

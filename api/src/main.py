@@ -36,17 +36,17 @@ def chat(
     db: Session = Depends(get_db),
 ):
     # 1. Save user's message
-    db_user_message = crud.create_chat_message(db, message_content=chat_input.question, sender="user", session_id=chat_input.session_id)
+    db_user_message = crud.create_chat_message(db, message_content=chat_input.query, sender="user", session_id=chat_input.session_id)
 
     # 2. Get relevant chunks
     collection_name = "usermaaz-github-io-humanoid-robotics-book-1"
     context_chunks = rag.get_relevant_chunks(
-        chat_input.question, collection_name, selected_text=chat_input.selected_text
+        chat_input.query, collection_name, selected_text=chat_input.selected_text
     )
 
     # 3. Generate answer
     answer_text = rag.generate_answer(
-        chat_input.question, context_chunks, from_selected_text=bool(chat_input.selected_text)
+        chat_input.query, context_chunks, from_selected_text=bool(chat_input.selected_text)
     )
 
     # 4. Save bot's message

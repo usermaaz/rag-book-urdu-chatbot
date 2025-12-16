@@ -31,7 +31,7 @@ const Chatbot = () => {
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({ question: input, session_id: sessionId }),
+                body: JSON.stringify({ query: input, session_id: sessionId }),
             });
 
             if (!response.ok) {
