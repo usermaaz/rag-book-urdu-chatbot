@@ -34,13 +34,19 @@ const Chatbot = () => {
                 body: JSON.stringify({ query: input, session_id: sessionId }),
             });
 
-            if (!response.ok) {
-                throw new Error('Network response was not ok');
+            if (response.ok) {
+                const data = await response.json();
+                if (data && data.answer) {
+                    const botMessage = { sender: 'bot', content: data.answer };
+                    setMessages(prev => [...prev, botMessage]);
+                } else {
+                    const errorMessage = { sender: 'bot', content: 'Received an unexpected response from the server.' };
+                    setMessages(prev => [...prev, errorMessage]);
+                }
+            } else {
+                const errorMessage = { sender: 'bot', content: `Error: ${response.status} ${response.statusText}` };
+                setMessages(prev => [...prev, errorMessage]);
             }
-
-            const data = await response.json();
-            const botMessage = { sender: 'bot', content: data.answer };
-            setMessages(prev => [...prev, botMessage]);
         } catch (error) {
             console.error("Failed to fetch chat response:", error);
             const errorMessage = { sender: 'bot', content: 'Sorry, I am having trouble connecting. Please try again later.' };
