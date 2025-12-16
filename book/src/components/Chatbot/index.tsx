@@ -31,7 +31,7 @@ const Chatbot = () => {
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({ content: input, sender: 'user', session_id: sessionId }),
+                body: JSON.stringify({ question: input, session_id: sessionId }),
             });
 
             if (!response.ok) {
@@ -39,7 +39,7 @@ const Chatbot = () => {
             }
 
             const data = await response.json();
-            const botMessage = { sender: 'bot', content: data.content };
+            const botMessage = { sender: 'bot', content: data.answer };
             setMessages(prev => [...prev, botMessage]);
         } catch (error) {
             console.error("Failed to fetch chat response:", error);

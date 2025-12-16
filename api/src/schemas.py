@@ -3,7 +3,7 @@ import datetime
 from typing import Optional
 
 class ChatMessageBase(BaseModel):
-    content: str
+    question: str
     sender: str
     session_id: str
     selected_text: Optional[str] = None
@@ -17,3 +17,7 @@ class ChatMessage(ChatMessageBase):
 
     class Config:
         orm_mode = True
+
+class ChatResponse(BaseModel):
+    answer: str
+    session_id: str
