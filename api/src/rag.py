@@ -27,7 +27,7 @@ def get_relevant_chunks(query: str, collection_name: str, selected_text: str = N
         input_type='search_query'
     ).embeddings[0]
 
-    search_result = qdrant_client.search(
+    search_result = qdrant_client.search_points(
         collection_name=collection_name,
         query_vector=embedded_query,
         limit=5
