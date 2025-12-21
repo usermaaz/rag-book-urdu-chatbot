@@ -1,5 +1,6 @@
 from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 from . import models, schemas, crud, rag
 from .dependencies import engine, get_db
@@ -30,7 +31,7 @@ def read_root():
 def health_check():
     return {"status": "ok"}
 
-@app.post("/api/v1/chat", response_model=schemas.ChatResponse)
+@app.post("/api/v1/chat")
 def chat(
     chat_input: schemas.ChatMessageCreate,
     db: Session = Depends(get_db),
@@ -52,4 +53,4 @@ def chat(
     # 4. Save bot's message
     db_bot_message = crud.create_chat_message(db, message_content=answer_text, sender="bot", session_id=chat_input.session_id)
 
-    return {"answer": answer_text, "session_id": chat_input.session_id}
+    return JSONResponse(content={"answer": answer_text, "session_id": chat_input.session_id})
