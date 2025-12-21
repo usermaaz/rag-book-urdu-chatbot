@@ -2,17 +2,17 @@ from pydantic import BaseModel
 import datetime
 from typing import Optional
 
-class ChatMessageBase(BaseModel):
+class ChatMessageCreate(BaseModel):
     query: str
-    sender: str
     session_id: str
     selected_text: Optional[str] = None
 
-class ChatMessageCreate(ChatMessageBase):
-    pass
-
-class ChatMessage(ChatMessageBase):
+class ChatMessage(BaseModel):
     id: int
+    query: str # Changed from content to query
+    sender: str
+    session_id: str
+    selected_text: Optional[str] = None
     timestamp: datetime.datetime
 
     class Config:
