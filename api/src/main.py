@@ -37,7 +37,7 @@ def chat(
     db: Session = Depends(get_db),
 ):
     # 1. Save user's message
-    db_user_message = crud.create_chat_message(db, message_content=chat_input.query, sender="user", session_id=chat_input.session_id)
+    db_user_message = crud.create_chat_message(db, query=chat_input.query, sender="user", session_id=chat_input.session_id)
 
     # 2. Get relevant chunks
     collection_name = "usermaaz-github-io-humanoid-robotics-book-1"
@@ -51,6 +51,6 @@ def chat(
     )
 
     # 4. Save bot's message
-    db_bot_message = crud.create_chat_message(db, message_content=answer_text, sender="bot", session_id=chat_input.session_id)
+    db_bot_message = crud.create_chat_message(db, query=answer_text, sender="bot", session_id=chat_input.session_id)
 
     return JSONResponse(content={"answer": answer_text, "session_id": chat_input.session_id})
