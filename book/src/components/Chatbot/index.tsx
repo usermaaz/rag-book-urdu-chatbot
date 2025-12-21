@@ -18,43 +18,71 @@ const Chatbot = () => {
     const toggleChat = () => setIsOpen(!isOpen);
 
     const handleSend = async () => {
-        if (!input.trim() || isLoading) return;
+    if (!input.trim() || isLoading) return;
 
-        const userMessage = { sender: 'user', content: input };
-        setMessages(prev => [...prev, userMessage]);
-        setInput('');
-        setIsLoading(true);
+    const currentInput = input;
 
-        try {
-            const response = await fetch('http://127.0.0.1:8000/api/v1/chat', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ query: input, session_id: sessionId }),
-            });
+    const userMessage = { sender: 'user', content: currentInput };
+    setMessages(prev => [...prev, userMessage]);
+    setInput('');
+    setIsLoading(true);
 
-            if (response.ok) {
-                const data = await response.json();
-                if (data && data.answer) {
-                    const botMessage = { sender: 'bot', content: data.answer };
-                    setMessages(prev => [...prev, botMessage]);
-                } else {
-                    const errorMessage = { sender: 'bot', content: 'Received an unexpected response from the server.' };
-                    setMessages(prev => [...prev, errorMessage]);
-                }
-            } else {
-                const errorMessage = { sender: 'bot', content: `Error: ${response.status} ${response.statusText}` };
-                setMessages(prev => [...prev, errorMessage]);
-            }
-        } catch (error) {
-            console.error("Failed to fetch chat response:", error);
-            const errorMessage = { sender: 'bot', content: 'An error occurred while fetching the response.' };
-            setMessages(prev => [...prev, errorMessage]);
-        } finally {
-            setIsLoading(false);
+    try {
+        const response = await fetch('http://127.0.0.1:8000/api/v1/chat', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                query: currentInput,
+                session_id: sessionId || 'debug-session',
+            }),
+        });
+
+        // 🔴 IMPORTANT: handle non-200 properly
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
         }
-    };
+
+        // 🔴 Read response ONCE
+        const text = await response.text();
+        console.log('RAW RESPONSE:', text);
+
+        const data = JSON.parse(text);
+
+        let botContent = '';
+        if (data && data.answer) {
+            botContent = data.answer;
+        } else if (data && data.response) {
+            botContent = data.response;
+        } else if (data && data.result) {
+            botContent = data.result;
+        } else if (data && data.message) {
+            botContent = data.message;
+        } else {
+            botContent = JSON.stringify(data);
+        }
+
+        const botMessage = {
+            sender: 'bot',
+            content: botContent,
+        };
+
+        setMessages(prev => [...prev, botMessage]);
+
+    } catch (error) {
+        console.error('Chatbot fetch error:', error);
+        setMessages(prev => [
+            ...prev,
+            {
+                sender: 'bot',
+                content: 'Backend reachable but response failed. Check console.',
+            },
+        ]);
+    } finally {
+        setIsLoading(false);
+    }
+};
 
     if (!isOpen) {
         return <button className={styles.chatToggleButton} onClick={toggleChat}>Chat</button>;
