@@ -1,5 +1,6 @@
 import os
 from qdrant_client import QdrantClient
+from qdrant_client.models import Prefetch # Import Prefetch
 import cohere
 import openai
 from dotenv import load_dotenv
@@ -29,7 +30,7 @@ def get_relevant_chunks(query: str, collection_name: str, selected_text: str = N
 
     search_result = qdrant_client.query_points(
         collection_name=collection_name,
-        query_vector=embedded_query,
+        prefetch=[Prefetch(vector=embedded_query, limit=5)],
         limit=5,
         with_payload=True
     )
