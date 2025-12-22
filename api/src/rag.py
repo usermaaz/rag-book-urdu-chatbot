@@ -27,10 +27,11 @@ def get_relevant_chunks(query: str, collection_name: str, selected_text: str = N
         input_type='search_query'
     ).embeddings[0]
 
-    search_result = qdrant_client.search_points(
+    search_result = qdrant_client.query_points(
         collection_name=collection_name,
         query_vector=embedded_query,
-        limit=5
+        limit=5,
+        with_payload=True
     )
 
     return [hit.payload['text_chunk'] for hit in search_result]
