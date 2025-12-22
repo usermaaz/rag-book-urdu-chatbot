@@ -4,7 +4,15 @@ import cohere
 import openai
 from dotenv import load_dotenv
 
-# ... (rest of the file remains the same until get_relevant_chunks)
+load_dotenv()
+
+qdrant_client = QdrantClient(
+    url=os.getenv("QDRANT_URL"), 
+    api_key=os.getenv("QDRANT_API_KEY"),
+)
+
+cohere_client = cohere.Client(os.getenv("COHERE_API_KEY"))
+openai.api_key = os.getenv("OPENAI_API_KEY")
 
 def get_relevant_chunks(query: str, collection_name: str, selected_text: str = None):
     """
