@@ -35,7 +35,7 @@ def get_relevant_chunks(query: str, collection_name: str, selected_text: str = N
         with_payload=True
     )
 
-    return [hit.payload['text_chunk'] for hit in search_result]
+    return [hit.payload['text_chunk'] for hit in search_result.points]
 
 def generate_answer(query: str, context_chunks: list[str], from_selected_text: bool = False):
     """
