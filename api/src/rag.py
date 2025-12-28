@@ -56,7 +56,7 @@ def generate_answer(query: str, context_chunks: list[str], from_selected_text: b
     )
 
     try:
-        model = genai.GenerativeModel('gemini-pro')
+        model = genai.GenerativeModel('gemini-1.5-flash')
         response = model.generate_content(prompt)
         
         if response.text:
