@@ -1,5 +1,6 @@
 import os
 from qdrant_client import QdrantClient
+from qdrant_client.models import Prefetch
 import cohere
 import openai
 from dotenv import load_dotenv
@@ -27,14 +28,14 @@ def get_relevant_chunks(query: str, collection_name: str, selected_text: str = N
         input_type='search_query'
     ).embeddings[0]
 
-    search_result = qdrant_client.search(
+    search_result = qdrant_client.query_points(
         collection_name=collection_name,
-        query_vector=embedded_query,
+        prefetch=[Prefetch(query=embedded_query, limit=5)],
         limit=5,
         with_payload=True
     )
 
-    return [hit.payload['text_chunk'] for hit in search_result]
+    return [hit.payload['text_chunk'] for hit in search_result.points]
 
 def generate_answer(query: str, context_chunks: list[str], from_selected_text: bool = False):
     """
