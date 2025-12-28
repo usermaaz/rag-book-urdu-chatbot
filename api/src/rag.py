@@ -65,4 +65,5 @@ def generate_answer(query: str, context_chunks: list[str], from_selected_text: b
             return "I am sorry, but I could not generate an answer based on the provided context."
     except Exception as e:
         print(f"Error generating answer with Gemini: {e}")
-        return f"An error occurred while generating the answer: {e}"
+        fallback_context = "\n\n".join(context_chunks[:2]) # Get first 1-2 chunks
+        return f"I am unable to generate a response at this time. Based on the book content:\n\n{fallback_context}"
