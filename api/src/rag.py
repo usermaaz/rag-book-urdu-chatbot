@@ -1,7 +1,7 @@
 import os
 from qdrant_client import QdrantClient
 import cohere
-import google.generativeai as genai # Import google.generativeai
+import google.generativeai as genai
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -46,6 +46,8 @@ def get_relevant_chunks(query: str, collection_name: str, selected_text: str | N
 
 def generate_answer(query: str, context_chunks: list[str], from_selected_text: bool = False):
     context = "\n".join(context_chunks)
+    if not context.strip():
+        return "I could not find any relevant information in the book to answer your question."
 
     prompt = (
         f"Answer the question using the context below.\n\n"
@@ -53,7 +55,14 @@ def generate_answer(query: str, context_chunks: list[str], from_selected_text: b
         f"Question: {query}\n\nAnswer:"
     )
 
-    model = genai.GenerativeModel('gemini-pro')
-    response = model.generate_content(prompt)
-
-    return response.text
+    try:
+        model = genai.GenerativeModel('gemini-pro')
+        response = model.generate_content(prompt)
+        
+        if response.text:
+            return response.text
+        else:
+            return "I am sorry, but I could not generate an answer based on the provided context."
+    except Exception as e:
+        print(f"Error generating answer with Gemini: {e}")
+        return f"An error occurred while generating the answer: {e}"
