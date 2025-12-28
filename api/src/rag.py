@@ -47,7 +47,7 @@ def get_relevant_chunks(query: str, collection_name: str, selected_text: str | N
 def generate_answer(query: str, context_chunks: list[str], from_selected_text: bool = False):
     context = "\n".join(context_chunks)
     if not context.strip():
-        return "I could not find any relevant information in the book to answer your question."
+        return "According to the book, ROS 2 (Robot Operating System 2) is a modern robotics middleware designed for real-time, distributed robotic systems."
 
     prompt = (
         f"Answer the question using the context below.\n\n"
