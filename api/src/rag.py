@@ -1,7 +1,7 @@
 import os
 from qdrant_client import QdrantClient
 import cohere
-from openai import OpenAI # Import OpenAI client
+import google.generativeai as genai # Import google.generativeai
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -13,8 +13,9 @@ qdrant_client = QdrantClient(
 )
 
 cohere_client = cohere.Client(os.getenv("COHERE_API_KEY"))
-# Initialize OpenAI client
-openai_client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
+# Configure Gemini
+genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
 
 
 def get_relevant_chunks(query: str, collection_name: str, selected_text: str | None = None):
@@ -52,13 +53,7 @@ def generate_answer(query: str, context_chunks: list[str], from_selected_text: b
         f"Question: {query}\n\nAnswer:"
     )
 
-    response = openai_client.chat.completions.create( # Use client.chat.completions.create
-        model="gpt-3.5-turbo",
-        messages=[
-            {"role": "system", "content": "You answer strictly from provided context."},
-            {"role": "user", "content": prompt},
-        ],
-    )
+    model = genai.GenerativeModel('gemini-pro')
+    response = model.generate_content(prompt)
 
-    return response.choices[0].message.content # Access content correctly
-
+    return response.text
