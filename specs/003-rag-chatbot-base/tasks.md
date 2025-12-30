@@ -49,6 +49,12 @@
 - [x] T016 Write a simple unit test for the API's root endpoint in `api/tests/test_main.py`.
 - [x] T017 Create a `README.md` for the `api` directory.
 
+## Phase 7: Enhancements
+
+- [x] T018 [Polish] Refine the prompt in `api/src/rag.py` for more concise and clear answers.
+- [x] T019 [Lang] Add an English/Urdu language toggle to the chatbot UI in `book/src/components/Chatbot/index.tsx`.
+- [x] T020 [Lang] Implement on-demand translation for selected book content in `book/src/theme/Root.js`.
+
 ## Dependencies & Execution Order
 
 - **Phase 1** must be completed before **Phase 2**.
